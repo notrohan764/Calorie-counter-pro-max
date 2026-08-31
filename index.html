@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#f5ead8">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="85" fill="#c67139" opacity="0.15"/>
+    <circle cx="100" cy="100" r="65" fill="none" stroke="#c67139" stroke-width="8"/>
+    <text x="100" y="115" font-size="56" font-weight="bold" text-anchor="middle" fill="#c67139" font-family="system-ui">🏋</text>
+    <circle cx="145" cy="60" r="18" fill="#7a8a5e"/>
+    <circle cx="65" cy="155" r="16" fill="#7a8a5e" opacity="0.7"/>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-0245b20f-0734-47e4-a124-1bbb857cf4e8/styles.css">
+<script src="_ds/organic-0245b20f-0734-47e4-a124-1bbb857cf4e8/_ds_bundle.js"></script>
+<style>body{margin:0;background:#e6d9c2;display:flex;justify-content:center;padding:48px 0;font-family:"Figtree",system-ui,sans-serif}a{color:#8c491a}a:hover{color:#b2622d}</style>
+</helmet>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="402px" height="874px" hint-size="402px,874px">
+<div style="position:relative;min-height:100%;max-height:{{ tourMaxH }};overflow:{{ tourClip }};background:var(--color-bg);display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<sc-if value="{{ tourOpen }}">
+  <div style="position:sticky;top:0;height:0;align-self:stretch;z-index:40">
+  <div style="height:874px;background:rgba(32,30,29,.52);backdrop-filter:blur(3px);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;box-sizing:border-box">
+    <div class="card elev-lg" style="padding:24px 22px 22px;display:flex;flex-direction:column;gap:16px;background:var(--color-surface);border-radius:28px">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <span aria-hidden="true" style="flex:none;width:46px;height:46px;border-radius:999px;background:{{ tourIconBg }};color:{{ tourIconFg }};font:700 20px/46px var(--font-body);text-align:center">{{ tourIcon }}</span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+          <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">{{ tourKicker }}</span>
+          <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:21px;line-height:1.15;text-wrap:pretty">{{ tourTitle }}</h2>
+        </div>
+      </div>
+
+      <p style="margin:0;font:500 14px/1.55 var(--font-body);color:var(--color-neutral-800);text-wrap:pretty">{{ tourBody }}</p>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ tourPoints }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:var(--radius-lg);background:var(--color-neutral-100)">
+            <span aria-hidden="true" style="flex:none;width:6px;height:6px;border-radius:999px;background:var(--color-accent-500);margin-top:6px"></span>
+            <span style="font:600 12.5px/1.45 var(--font-body);color:var(--color-neutral-800);text-wrap:pretty">{{ p.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px">
+        <sc-for list="{{ tourDots }}" as="d" hint-placeholder-count="5">
+          <span style="width:{{ d.w }};height:6px;border-radius:999px;background:{{ d.bg }};transition:all .3s ease"></span>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn btn-ghost" onClick="{{ onTourBack }}" style="flex:none;min-height:46px;padding:0 18px;visibility:{{ tourBackVis }}">Back</button>
+        <button type="button" class="btn btn-primary" onClick="{{ onTourNext }}" style="flex:1;min-height:46px;font-size:15px">{{ tourNextLabel }}</button>
+      </div>
+      <button type="button" onClick="{{ onTourSkip }}" style="align-self:center;border:0;background:transparent;cursor:pointer;font:600 12px/1 var(--font-body);color:var(--color-neutral-600);padding:2px 6px;text-decoration:underline">Skip the tour</button>
+    </div>
+  </div>
+  </div>
+</sc-if>
+<div style="flex:1;padding:52px 20px 26px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">{{ dateLabel }}</span>
+      <h1 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:29px;line-height:1.05">{{ pageTitle }}</h1>
+    </div>
+    <div style="flex:none;margin-top:4px;display:flex;align-items:center;gap:8px">
+      <span class="tag tag-accent-2">{{ phaseLabel }}</span>
+      <button type="button" onClick="{{ onOpenTour }}" aria-label="How to use this app" style="flex:none;width:30px;height:30px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);cursor:pointer;font:700 14px/1 var(--font-body);color:var(--color-neutral-700)">?</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card elev-sm" style="padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--color-neutral-100)">
+      <div style="position:relative;width:196px;height:196px;display:flex;align-items:center;justify-content:center">
+        <svg width="196" height="196" viewBox="0 0 196 196" style="position:absolute;inset:0;display:block">
+          <circle cx="98" cy="98" r="82" fill="none" stroke="var(--color-neutral-300)" strokeWidth="17"></circle>
+          <circle cx="98" cy="98" r="82" fill="none" stroke="{{ ringColor }}" strokeWidth="17" strokeLinecap="round" strokeDasharray="{{ ringDash }}" transform="rotate(-90 98 98)" style="transition:stroke-dasharray .55s cubic-bezier(.4,0,.2,1)"></circle>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:1px">
+          <span style="font-family:var(--font-heading);font-weight:400;font-size:44px;line-height:1;color:var(--color-accent-800)">{{ ringBig }}</span>
+          <span style="font:600 11.5px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">{{ ringSmall }}</span>
+          <span style="font:600 12.5px/1.2 var(--font-body);color:var(--color-neutral-700);margin-top:6px">{{ kcalReadout }}</span>
+        </div>
+      </div>
+      <div style="align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 11.5px/1 var(--font-body);color:var(--color-neutral-700)">
+        <span>Burned in training {{ burnedToday }}</span>
+        <span>Net {{ netToday }}</span>
+      </div>
+      <div style="align-self:stretch;border-radius:var(--radius-lg);padding:13px 16px;background:{{ cheerBg }};display:flex;gap:10px;align-items:flex-start">
+        <span style="font:700 14px/1.3 var(--font-body);flex:none;color:{{ cheerFg }}">{{ cheerMark }}</span>
+        <span style="font:600 13.5px/1.45 var(--font-body);color:{{ cheerFg }};text-wrap:pretty">{{ cheerText }}</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:16px;background:var(--color-surface)">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">Macros</h2>
+        <span style="font:600 11.5px/1 var(--font-body);color:var(--color-neutral-700)">{{ macrosDoneLabel }}</span>
+      </div>
+      <sc-for list="{{ macroRows }}" as="r" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+            <span style="font:700 13.5px/1 var(--font-body)">{{ r.label }}</span>
+            <span style="font:600 13px/1 var(--font-body);color:var(--color-neutral-700)">{{ r.readout }}</span>
+          </div>
+          <div style="height:13px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden">
+            <div style="height:100%;border-radius:999px;width:{{ r.width }};background:{{ r.color }};transition:width .5s cubic-bezier(.4,0,.2,1)"></div>
+          </div>
+          <span style="font:600 11.5px/1.3 var(--font-body);color:{{ r.noteColor }}">{{ r.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="card elev-sm" style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--color-neutral-100)">
+      <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">Add a meal</h2>
+      <input class="input" type="text" placeholder="What did you eat?" value="{{ query }}" onChange="{{ onQuery }}">
+
+      <div style="display:flex;gap:7px;overflow-x:auto;margin:0 -20px;padding:1px 20px 3px">
+        <sc-for list="{{ foodCats }}" as="c" hint-placeholder-count="5">
+          <button type="button" onClick="{{ c.onPick }}" style="flex:none;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font:700 12px/1 var(--font-body)">{{ c.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <sc-for list="{{ foodList }}" as="f" hint-placeholder-count="5">
+          <button type="button" onClick="{{ f.onAdd }}" style="display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;padding:11px 12px 11px 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg)">
+            <span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+              <span style="font:700 13.5px/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</span>
+              <span style="font:500 11.5px/1 var(--font-body);color:var(--color-neutral-600)">{{ f.detail }}</span>
+            </span>
+            <span style="font:700 13px/1 var(--font-body);color:var(--color-accent-700)">{{ f.kcal }}</span>
+            <span aria-hidden="true" style="flex:none;width:26px;height:26px;border-radius:999px;background:var(--color-accent-500);color:var(--color-surface);font:700 15px/26px var(--font-body);text-align:center">+</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ noFoodMatches }}">
+          <span style="font:500 12.5px/1.4 var(--font-body);color:var(--color-neutral-600);padding:4px 2px">Nothing preloaded matches “{{ query }}” — add it as your own item below.</span>
+        </sc-if>
+      </div>
+    </div>
+
+    <div class="card elev-sm" style="padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px;background:var(--color-surface)">
+      <button type="button" onClick="{{ onToggleCustom }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:0;background:transparent;padding:0;width:100%">
+        <span style="display:flex;flex-direction:column;gap:2px;text-align:left">
+          <span style="font-family:var(--font-heading);font-weight:400;font-size:16px">Add an item</span>
+          <span style="font:500 11.5px/1.3 var(--font-body);color:var(--color-neutral-600)">Not in the list? Enter its macros once.</span>
+        </span>
+        <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);font:700 16px/30px var(--font-body);text-align:center">{{ customGlyph }}</span>
+      </button>
+      <sc-if value="{{ customOpen }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <input class="input" type="text" placeholder="Item name — e.g. Nan’s lasagne" value="{{ draftName }}" onChange="{{ onDraftName }}" style="background:var(--color-bg)">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <sc-for list="{{ draftFields }}" as="f" hint-placeholder-count="5">
+              <label style="display:flex;flex-direction:column;gap:5px">
+                <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">{{ f.label }}</span>
+                <input class="input" type="number" inputMode="numeric" placeholder="0" value="{{ f.value }}" onChange="{{ f.onChange }}" style="min-height:40px;text-align:center;background:var(--color-bg)">
+              </label>
+            </sc-for>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onClick="{{ onAddMeal }}" style="min-height:46px;font-size:15px">Add to today</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">Logged today</span>
+      <sc-for list="{{ meals }}" as="m" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;background:var(--color-neutral-200)">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font:700 13.5px/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</span>
+            <span style="font:500 11.5px/1 var(--font-body);color:var(--color-neutral-600)">{{ m.detail }}</span>
+          </div>
+          <span style="font:700 13px/1 var(--font-body);color:var(--color-accent-700)">{{ m.kcal }}</span>
+          <button type="button" onClick="{{ m.onRemove }}" aria-label="Remove meal" style="flex:none;width:28px;height:28px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;cursor:pointer;font:600 14px/1 var(--font-body);color:var(--color-neutral-700)">×</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isActivity }}">
+  <div style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card elev-sm" style="padding:20px;display:flex;flex-direction:column;gap:16px;background:var(--color-neutral-100)">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:18px">This week</h2>
+          <span style="font:500 12px/1.3 var(--font-body);color:var(--color-neutral-700)">{{ weekRangeLabel }}</span>
+        </div>
+        <div style="text-align:right;display:flex;flex-direction:column;gap:1px">
+          <span style="font-family:var(--font-heading);font-size:26px;line-height:1;color:var(--color-accent-800)">{{ weekMinutesDone }}</span>
+          <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">of {{ weekMinutesPlanned }} min</span>
+        </div>
+      </div>
+      <sc-for list="{{ sportProgress }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+            <span style="font:700 13.5px/1 var(--font-body)">{{ s.label }}</span>
+            <span style="font:600 12.5px/1 var(--font-body);color:var(--color-neutral-700)">{{ s.readout }}</span>
+          </div>
+          <div style="height:13px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden">
+            <div style="height:100%;border-radius:999px;width:{{ s.width }};background:{{ s.color }};transition:width .5s cubic-bezier(.4,0,.2,1)"></div>
+          </div>
+          <span style="font:600 11.5px/1.3 var(--font-body);color:{{ s.noteColor }}">{{ s.note }}</span>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;border-radius:var(--radius-lg);padding:12px 14px;background:var(--color-accent-2-200);display:flex;flex-direction:column;gap:2px">
+          <span style="font:700 17px/1 var(--font-body);color:var(--color-accent-2-800)">{{ weekBurnLabel }}</span>
+          <span style="font:600 10.5px/1.2 var(--font-body);color:var(--color-accent-2-800)">burned this week</span>
+        </div>
+        <div style="flex:1;border-radius:var(--radius-lg);padding:12px 14px;background:var(--color-accent-200);display:flex;flex-direction:column;gap:2px">
+          <span style="font:700 17px/1 var(--font-body);color:var(--color-accent-800)">{{ weekSessionsLabel }}</span>
+          <span style="font:600 10.5px/1.2 var(--font-body);color:var(--color-accent-800)">sessions done</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--color-surface)">
+      <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">Log a session</h2>
+      <label style="display:flex;flex-direction:column;gap:5px">
+        <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Sport</span>
+        <select class="input" value="{{ sessionSport }}" onChange="{{ onSessionSport }}" style="min-height:42px;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:600;appearance:none">
+          <sc-for list="{{ sportOptions }}" as="o" hint-placeholder-count="8">
+            <option value="{{ o.value }}">{{ o.label }}</option>
+          </sc-for>
+        </select>
+      </label>
+      <div style="display:flex;gap:10px">
+        <label style="flex:none;width:110px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Minutes</span>
+          <input class="input" type="number" inputMode="numeric" value="{{ sessionMinutes }}" onChange="{{ onSessionMinutes }}" style="min-height:42px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700">
+        </label>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Effort</span>
+          <div style="display:flex;border:1px solid var(--color-divider);border-radius:999px;overflow:hidden;height:42px">
+            <sc-for list="{{ effortOptions }}" as="e" hint-placeholder-count="3">
+              <button type="button" onClick="{{ e.onPick }}" style="flex:1;border:0;cursor:pointer;font:600 12.5px/1 var(--font-body);background:{{ e.bg }};color:{{ e.fg }}">{{ e.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-radius:999px;background:var(--color-neutral-200)">
+        <span style="font:600 12px/1.2 var(--font-body);color:var(--color-neutral-700)">Estimated burn</span>
+        <span style="font:700 14px/1 var(--font-body);color:var(--color-accent-700)">{{ sessionBurnLabel }}</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onClick="{{ onAddSession }}" style="min-height:46px;font-size:15px">Add session</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">Training load &amp; fuel</span>
+      <sc-for list="{{ loadInsights }}" as="c" hint-placeholder-count="3">
+        <div style="display:flex;gap:12px;padding:14px 16px;border-radius:var(--radius-lg);background:{{ c.bg }};border:1px solid {{ c.border }}">
+          <span style="flex:none;font:700 13px/1.35 var(--font-body);color:{{ c.fg }}">{{ c.mark }}</span>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font:700 12.5px/1.2 var(--font-body);color:{{ c.fg }}">{{ c.title }}</span>
+            <span style="font:500 12px/1.5 var(--font-body);color:var(--color-neutral-800);text-wrap:pretty">{{ c.text }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="card elev-sm" style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--color-neutral-100)">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">Weekly training goals</h2>
+        <span style="font:500 12px/1.4 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">Sessions a week and minutes each — the fuel maths follows from these.</span>
+      </div>
+      <sc-for list="{{ goalPlan }}" as="p" hint-placeholder-count="2">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="flex:1;font:700 13.5px/1.2 var(--font-body);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.label }}</span>
+          <input class="input" type="number" inputMode="numeric" value="{{ p.sessions }}" onChange="{{ p.onSessions }}" style="flex:none;width:56px;min-height:38px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700" aria-label="Sessions per week">
+          <span style="font:600 11px/1 var(--font-body);color:var(--color-neutral-600)">×</span>
+          <input class="input" type="number" inputMode="numeric" value="{{ p.minutes }}" onChange="{{ p.onMinutes }}" style="flex:none;width:62px;min-height:38px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700" aria-label="Minutes per session">
+          <span style="font:600 11px/1 var(--font-body);color:var(--color-neutral-600)">min</span>
+          <button type="button" onClick="{{ p.onRemove }}" aria-label="Remove goal" style="flex:none;width:28px;height:28px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;cursor:pointer;font:600 14px/1 var(--font-body);color:var(--color-neutral-700)">×</button>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:8px;align-items:flex-end;padding-top:4px;border-top:1px solid var(--color-divider)">
+        <label style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:12px">
+          <span style="font:600 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Add sport</span>
+          <select class="input" value="{{ planSport }}" onChange="{{ onPlanSport }}" style="min-height:38px;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:600;appearance:none">
+            <sc-for list="{{ sportOptions }}" as="o" hint-placeholder-count="8">
+              <option value="{{ o.value }}">{{ o.label }}</option>
+            </sc-for>
+          </select>
+        </label>
+        <input class="input" type="number" inputMode="numeric" value="{{ planSessions }}" onChange="{{ onPlanSessions }}" style="flex:none;width:56px;min-height:38px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700" aria-label="Sessions per week">
+        <input class="input" type="number" inputMode="numeric" value="{{ planMinutes }}" onChange="{{ onPlanMinutes }}" style="flex:none;width:62px;min-height:38px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700" aria-label="Minutes per session">
+        <button type="button" class="btn btn-secondary" onClick="{{ onAddPlan }}" style="flex:none;min-height:38px">Add</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">Sessions this week</span>
+      <sc-for list="{{ sessionList }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;background:var(--color-neutral-200)">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font:700 13.5px/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span>
+            <span style="font:500 11.5px/1 var(--font-body);color:var(--color-neutral-600)">{{ s.detail }}</span>
+          </div>
+          <span style="font:700 13px/1 var(--font-body);color:var(--color-accent-2-700)">{{ s.burn }}</span>
+          <button type="button" onClick="{{ s.onRemove }}" aria-label="Remove session" style="flex:none;width:28px;height:28px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;cursor:pointer;font:600 14px/1 var(--font-body);color:var(--color-neutral-700)">×</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTrends }}">
+  <div style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card elev-sm" style="padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--color-neutral-100)">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:18px">Where you are right now</h2>
+        <span style="font:500 12px/1.4 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">Pick the phase you're in — targets, warnings and the trend line all follow it.</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <sc-for list="{{ phaseOptions }}" as="p" hint-placeholder-count="4">
+          <button type="button" onClick="{{ p.onPick }}" style="cursor:pointer;text-align:left;padding:12px 14px;border-radius:var(--radius-md);border:1px solid {{ p.border }};background:{{ p.bg }};display:flex;flex-direction:column;gap:3px">
+            <span style="font:700 13px/1.1 var(--font-body);color:{{ p.fg }}">{{ p.label }}</span>
+            <span style="font:500 10.5px/1.3 var(--font-body);color:{{ p.subFg }}">{{ p.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:var(--radius-lg);background:var(--color-surface)">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font:600 11px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">Suggested calories</span>
+          <span style="font:700 15px/1.2 var(--font-body)">{{ phaseTargetLabel }}</span>
+        </div>
+        <button type="button" class="btn btn-primary" onClick="{{ onApplyPhase }}" style="flex:none;min-height:38px">Apply</button>
+      </div>
+      <span style="font:500 11.5px/1.5 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">{{ phaseNote }}</span>
+    </div>
+
+    <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;background:var(--color-surface)">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">{{ monthLabel }}</h2>
+        <span style="font:600 11.5px/1 var(--font-body);color:var(--color-neutral-700)">{{ onTargetLabel }}</span>
+      </div>
+      <div style="display:flex;gap:10px">
+        <sc-for list="{{ streakStats }}" as="s" hint-placeholder-count="3">
+          <div style="flex:1;border-radius:var(--radius-lg);padding:13px 12px;background:{{ s.bg }};display:flex;flex-direction:column;gap:2px">
+            <span style="font-family:var(--font-heading);font-size:23px;line-height:1;color:{{ s.fg }}">{{ s.value }}</span>
+            <span style="font:600 10px/1.2 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:{{ s.fg }}">{{ s.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+        <sc-for list="{{ monthDots }}" as="d" hint-placeholder-count="28">
+          <div title="{{ d.title }}" style="aspect-ratio:1;border-radius:12px;background:{{ d.bg }};display:flex;align-items:center;justify-content:center;font:600 9.5px/1 var(--font-body);color:{{ d.fg }}">{{ d.day }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <sc-for list="{{ dotLegend }}" as="l" hint-placeholder-count="3">
+          <span style="display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--font-body);color:var(--color-neutral-700)">
+            <span style="width:11px;height:11px;border-radius:999px;background:{{ l.bg }}"></span>{{ l.label }}
+          </span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="card elev-sm" style="padding:20px;display:flex;flex-direction:column;gap:16px;background:var(--color-neutral-100)">
+      <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:17px">Weight &amp; averages</h2>
+      <svg viewBox="0 0 320 96" style="width:100%;height:96px;display:block;overflow:visible">
+        <polyline points="{{ weightLine }}" fill="none" stroke="var(--color-accent-500)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></polyline>
+        <sc-for list="{{ weightDots }}" as="w" hint-placeholder-count="8">
+          <circle cx="{{ w.x }}" cy="{{ w.y }}" r="4" fill="var(--color-neutral-100)" stroke="var(--color-accent-600)" strokeWidth="2.5"></circle>
+        </sc-for>
+      </svg>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:600 11.5px/1 var(--font-body);color:var(--color-neutral-700)">
+        <span>{{ weightStartLabel }}</span>
+        <span style="font:700 13px/1 var(--font-body);color:var(--color-accent-700)">{{ weightChangeLabel }}</span>
+        <span>{{ weightNowLabel }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <sc-for list="{{ monthStats }}" as="m" hint-placeholder-count="4">
+          <div style="border-radius:var(--radius-lg);padding:13px 14px;background:var(--color-surface);display:flex;flex-direction:column;gap:2px">
+            <span style="font:700 16px/1.1 var(--font-body)">{{ m.value }}</span>
+            <span style="font:600 10.5px/1.2 var(--font-body);color:var(--color-neutral-700)">{{ m.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-for list="{{ trendInsights }}" as="c" hint-placeholder-count="2">
+      <div style="display:flex;gap:12px;padding:14px 16px;border-radius:var(--radius-lg);background:{{ c.bg }};border:1px solid {{ c.border }}">
+        <span style="flex:none;font:700 13px/1.35 var(--font-body);color:{{ c.fg }}">{{ c.mark }}</span>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <span style="font:700 12.5px/1.2 var(--font-body);color:{{ c.fg }}">{{ c.title }}</span>
+          <span style="font:500 12px/1.5 var(--font-body);color:var(--color-neutral-800);text-wrap:pretty">{{ c.text }}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isGoals }}">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <div class="card elev-sm" style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:16px;background:var(--color-neutral-100)">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:19px">Your daily goals</h2>
+        <span style="font:500 12.5px/1.45 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">Set what a good day looks like. We'll flag anything that drifts outside general nutrition guidance.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+          <span style="font:700 14px/1.2 var(--font-body)">Body weight</span>
+          <span style="font:500 11.5px/1.3 var(--font-body);color:var(--color-neutral-600)">Used for protein and burn maths</span>
+        </div>
+        <div style="flex:none;display:flex;align-items:center;gap:6px">
+          <input class="input" type="number" inputMode="numeric" value="{{ weightValue }}" onChange="{{ onWeight }}" style="width:92px;min-height:42px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700">
+          <span style="font:600 11.5px/1 var(--font-body);color:var(--color-neutral-600);width:26px">kg</span>
+        </div>
+      </div>
+      <sc-for list="{{ goalRows }}" as="g" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font:700 14px/1.2 var(--font-body)">{{ g.label }}</span>
+            <span style="font:500 11.5px/1.3 var(--font-body);color:var(--color-neutral-600)">{{ g.hint }}</span>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;gap:6px">
+            <input class="input" type="number" inputMode="numeric" value="{{ g.value }}" onChange="{{ g.onChange }}" style="width:92px;min-height:42px;text-align:center;background:{{ fieldBg }};backdrop-filter:{{ fieldBlur }};-webkit-backdrop-filter:{{ fieldBlur }};border-color:{{ fieldBorder }};box-shadow:{{ fieldShadow }};font-weight:700">
+            <span style="font:600 11.5px/1 var(--font-body);color:var(--color-neutral-600);width:26px">{{ g.unit }}</span>
+          </div>
+        </div>
+      </sc-for>
+      <button type="button" class="btn btn-secondary btn-block" onClick="{{ onBalance }}" style="min-height:42px">Use a training split for {{ goalCalories }} kcal</button>
+    </div>
+
+    <sc-if value="{{ showGuidance }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600)">Safety check</span>
+      <sc-for list="{{ checks }}" as="c" hint-placeholder-count="2">
+        <div style="display:flex;gap:12px;padding:14px 16px;border-radius:var(--radius-lg);background:{{ c.bg }};border:1px solid {{ c.border }}">
+          <span style="flex:none;font:700 13px/1.35 var(--font-body);color:{{ c.fg }}">{{ c.mark }}</span>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font:700 12.5px/1.2 var(--font-body);color:{{ c.fg }}">{{ c.title }}</span>
+            <span style="font:500 12px/1.5 var(--font-body);color:var(--color-neutral-800);text-wrap:pretty">{{ c.text }}</span>
+          </div>
+        </div>
+      </sc-for>
+      <p style="margin:6px 0 0;font:500 11px/1.55 var(--font-body);color:var(--color-neutral-600);text-wrap:pretty">Based on general public-health guidance: adults are usually advised not to go below about 1,200 kcal a day (women) or 1,500 kcal (men) without medical supervision; accepted macronutrient ranges are 10–35% of energy from protein, 45–65% from carbohydrate and 20–35% from fat; fibre around 14 g per 1,000 kcal; 150–300 minutes of moderate activity a week plus two strength sessions. Training athletes commonly use 1.6–2.2 g of protein per kg. Not medical advice — talk to a doctor or dietitian about your own numbers.</p>
+    </div>
+    </sc-if>
+
+    <div style="display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-neutral-100);border:1px solid var(--color-divider)">
+      <span style="font:700 13px/1.2 var(--font-body)">Saved on this device</span>
+      <span style="font:500 12px/1.5 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">Your goals, weight, phase, activity plan and logged sessions stay in this browser — close the app and they'll be here next time. Today's meals clear at midnight.</span>
+      <button type="button" class="btn btn-ghost" onClick="{{ onResetAll }}" style="align-self:flex-start;min-height:38px">Clear saved data</button>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+
+<div style="position:sticky;bottom:0;z-index:5;padding:10px 14px 30px;display:flex;gap:6px;background:{{ navBg }};border-top:1px solid {{ navBorder }};backdrop-filter:{{ navBlur }};-webkit-backdrop-filter:{{ navBlur }};box-shadow:{{ navShadow }}">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+    <button type="button" onClick="{{ t.onPick }}" style="flex:1;border:0;cursor:pointer;padding:10px 4px;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:700 12px/1 var(--font-body);display:flex;flex-direction:column;align-items:center;gap:5px">
+      <span style="width:7px;height:7px;border-radius:999px;background:{{ t.dot }}"></span>{{ t.label }}
+    </button>
+  </sc-for>
+</div>
+
+
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:500,&quot;height&quot;:980},&quot;profile&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;female&quot;,&quot;male&quot;],&quot;default&quot;:&quot;male&quot;,&quot;tsType&quot;:&quot;'female' | 'male'&quot;,&quot;section&quot;:&quot;Safety&quot;},&quot;showGuidance&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Safety&quot;}}">
+const KEYS = ['calories', 'protein', 'carbs', 'fat', 'fibre'];
+const META = {
+  calories: { label: 'Calories', short: 'kcal', unit: 'kcal', color: 'var(--color-accent-500)' },
+  protein:  { label: 'Protein',  short: 'protein', unit: 'g', color: 'var(--color-accent-2-500)' },
+  carbs:    { label: 'Carbs',    short: 'carbs', unit: 'g', color: 'var(--color-accent-400)' },
+  fat:      { label: 'Fat',      short: 'fat', unit: 'g', color: 'var(--color-accent-700)' },
+  fibre:    { label: 'Fibre',    short: 'fibre', unit: 'g', color: 'var(--color-accent-2-700)' },
+};
+const FOOD_CATS = [
+  { key: 'breakfast', label: 'Breakfast' }, { key: 'lunch', label: 'Lunch' },
+  { key: 'dinner', label: 'Dinner' }, { key: 'snack', label: 'Snacks' },
+  { key: 'dessert', label: 'Dessert' }, { key: 'drink', label: 'Drinks' },
+];
+// Per typical serving; rounded from standard food-composition tables
+const FOODS = [
+  { cat: 'breakfast', name: 'Oats with milk & berries', serving: '60g oats', calories: 420, protein: 18, carbs: 62, fat: 10, fibre: 8 },
+  { cat: 'breakfast', name: 'Greek yoghurt & honey', serving: '200g', calories: 250, protein: 20, carbs: 26, fat: 7, fibre: 0 },
+  { cat: 'breakfast', name: 'Scrambled eggs on toast', serving: '3 eggs, 2 slices', calories: 480, protein: 28, carbs: 34, fat: 25, fibre: 4 },
+  { cat: 'breakfast', name: 'Banana & peanut butter toast', serving: '2 slices', calories: 430, protein: 14, carbs: 52, fat: 18, fibre: 7 },
+  { cat: 'breakfast', name: 'Protein pancakes', serving: '3 small', calories: 390, protein: 30, carbs: 44, fat: 9, fibre: 4 },
+  { cat: 'lunch', name: 'Chicken & rice bowl', serving: '150g chicken, 200g rice', calories: 610, protein: 48, carbs: 62, fat: 17, fibre: 6 },
+  { cat: 'lunch', name: 'Tuna sandwich', serving: '2 slices wholemeal', calories: 400, protein: 30, carbs: 42, fat: 11, fibre: 6 },
+  { cat: 'lunch', name: 'Chicken caesar salad', serving: '1 bowl', calories: 520, protein: 40, carbs: 18, fat: 32, fibre: 4 },
+  { cat: 'lunch', name: 'Lentil soup & bread', serving: '1 bowl + roll', calories: 420, protein: 20, carbs: 58, fat: 8, fibre: 13 },
+  { cat: 'lunch', name: 'Burrito bowl', serving: '1 bowl', calories: 680, protein: 42, carbs: 76, fat: 21, fibre: 12 },
+  { cat: 'dinner', name: 'Salmon, potatoes & greens', serving: '150g salmon', calories: 640, protein: 42, carbs: 48, fat: 28, fibre: 7 },
+  { cat: 'dinner', name: 'Steak & sweet potato', serving: '200g sirloin', calories: 720, protein: 55, carbs: 46, fat: 33, fibre: 6 },
+  { cat: 'dinner', name: 'Spaghetti bolognese', serving: '1 plate', calories: 680, protein: 38, carbs: 82, fat: 21, fibre: 8 },
+  { cat: 'dinner', name: 'Chicken stir-fry & noodles', serving: '1 plate', calories: 590, protein: 44, carbs: 66, fat: 15, fibre: 7 },
+  { cat: 'dinner', name: 'Tofu curry & rice', serving: '1 plate', calories: 610, protein: 26, carbs: 74, fat: 22, fibre: 10 },
+  { cat: 'dinner', name: 'Beef burger & fries', serving: '1 serving', calories: 900, protein: 42, carbs: 82, fat: 45, fibre: 6 },
+  { cat: 'snack', name: 'Protein shake (whey)', serving: '1 scoop + water', calories: 190, protein: 30, carbs: 8, fat: 3, fibre: 2 },
+  { cat: 'snack', name: 'Protein bar', serving: '60g bar', calories: 220, protein: 20, carbs: 22, fat: 7, fibre: 5 },
+  { cat: 'snack', name: 'Apple & almonds', serving: '1 apple, 25g', calories: 250, protein: 7, carbs: 28, fat: 14, fibre: 7 },
+  { cat: 'snack', name: 'Rice cakes & peanut butter', serving: '3 cakes', calories: 300, protein: 10, carbs: 32, fat: 16, fibre: 4 },
+  { cat: 'snack', name: 'Boiled eggs', serving: '2 eggs', calories: 155, protein: 13, carbs: 1, fat: 11, fibre: 0 },
+  { cat: 'snack', name: 'Cottage cheese & fruit', serving: '200g', calories: 220, protein: 26, carbs: 18, fat: 5, fibre: 2 },
+  { cat: 'dessert', name: 'Dark chocolate', serving: '30g', calories: 170, protein: 2, carbs: 14, fat: 12, fibre: 3 },
+  { cat: 'dessert', name: 'Ice cream', serving: '2 scoops', calories: 280, protein: 5, carbs: 32, fat: 15, fibre: 1 },
+  { cat: 'dessert', name: 'Brownie', serving: '1 piece', calories: 350, protein: 5, carbs: 44, fat: 18, fibre: 2 },
+  { cat: 'dessert', name: 'Fruit salad', serving: '1 bowl', calories: 130, protein: 2, carbs: 32, fat: 0, fibre: 6 },
+  { cat: 'drink', name: 'Latte (whole milk)', serving: 'Regular', calories: 190, protein: 10, carbs: 16, fat: 10, fibre: 0 },
+  { cat: 'drink', name: 'Orange juice', serving: '250ml', calories: 110, protein: 2, carbs: 26, fat: 0, fibre: 1 },
+  { cat: 'drink', name: 'Beer', serving: '1 pint', calories: 210, protein: 2, carbs: 18, fat: 0, fibre: 0 },
+  { cat: 'drink', name: 'Sports drink', serving: '500ml', calories: 130, protein: 0, carbs: 32, fat: 0, fibre: 0 },
+];
+// MET values, Compendium of Physical Activities (approximate, moderate effort)
+const SPORTS = {
+  gym: { label: 'Gym — weights', met: 5.0 }, hiit: { label: 'HIIT / circuits', met: 8.0 },
+  crossfit: { label: 'CrossFit', met: 8.0 }, running: { label: 'Running', met: 9.8 },
+  jogging: { label: 'Jogging (easy)', met: 7.0 }, cycling: { label: 'Cycling', met: 8.0 },
+  spin: { label: 'Spin class', met: 8.5 }, rowing: { label: 'Rowing machine', met: 7.0 },
+  swimming: { label: 'Swimming', met: 8.3 }, tennis: { label: 'Tennis', met: 7.3 },
+  padel: { label: 'Padel / squash', met: 7.3 }, football: { label: 'Football', met: 7.0 },
+  basketball: { label: 'Basketball', met: 6.5 }, rugby: { label: 'Rugby', met: 8.3 },
+  boxing: { label: 'Boxing / bag work', met: 9.0 }, martial: { label: 'Martial arts', met: 10.0 },
+  climbing: { label: 'Climbing', met: 8.0 }, yoga: { label: 'Yoga', met: 3.0 },
+  pilates: { label: 'Pilates', met: 3.8 }, mobility: { label: 'Mobility / stretching', met: 2.5 },
+  walking: { label: 'Walking', met: 3.5 }, hiking: { label: 'Hiking', met: 6.0 },
+  dance: { label: 'Dance', met: 6.5 }, golf: { label: 'Golf (walking)', met: 4.8 },
+  skiing: { label: 'Skiing / snowboard', met: 7.0 }, surfing: { label: 'Surfing', met: 5.0 },
+};
+const EFFORT = { easy: { label: 'Easy', f: 0.85 }, moderate: { label: 'Moderate', f: 1 }, hard: { label: 'Hard', f: 1.18 } };
+const PHASES = {
+  cut: { label: 'Cutting', sub: '0.5–0.75% weight/wk down', adj: -0.18, protein: 2.1, slope: -0.45 },
+  maintain: { label: 'Maintenance', sub: 'Hold weight, build habits', adj: 0, protein: 1.7, slope: 0 },
+  lean: { label: 'Lean bulk', sub: 'Slow gain, minimal fat', adj: 0.08, protein: 1.9, slope: 0.18 },
+  bulk: { label: 'Bulking', sub: 'Faster gain, more slack', adj: 0.18, protein: 1.7, slope: 0.4 },
+};
+const TOUR = [
+  {
+    tab: 'today', kicker: 'Welcome', icon: '◎', accent: 1,
+    title: 'Your day, in one ring',
+    body: 'The ring is your calorie budget. It fills as you log food and grows back as you train — so the number you see is always what you have actually got left.',
+    points: [
+      'Green while you are on track, amber once you are near the top.',
+      'Burned in training is added back automatically from your sessions.',
+      'The message under the ring tells you what to do next — including when to stop.',
+    ],
+  },
+  {
+    tab: 'today', kicker: 'Step 2', icon: '🍽', accent: 2,
+    title: 'Log a meal in two taps',
+    body: 'Search the bar or pick a category — breakfast, lunch, dinner, snacks, dessert, drinks — then tap an item to add it with its macros already filled in.',
+    points: [
+      'Tap the + on any preloaded item; it lands in “Logged today” instantly.',
+      'Cooking something of your own? Use “Add an item” and enter its macros once.',
+      'Tap × on a logged row to undo a mistake.',
+    ],
+  },
+  {
+    tab: 'today', kicker: 'Step 3', icon: '⊞', accent: 1,
+    title: 'Set goals you can defend',
+    body: 'Open Goals and set calories, protein, carbs, fat and fibre. The app checks each one against public-health ranges and warns you if a target is too low or too high.',
+    points: [
+      'Pick your phase — cutting, maintenance, lean bulk or bulking — and the targets shift with it.',
+      'Amber and red notes are safety warnings, not suggestions. Read them.',
+      'Nothing here is medical advice; a dietitian beats an app.',
+    ],
+  },
+  {
+    tab: 'activity', kicker: 'Step 4', icon: '⚡', accent: 2,
+    title: 'Plan your training week',
+    body: 'Tell the app what a normal week looks like — 4 gym sessions of 45 minutes, tennis twice for an hour — then log sessions as you do them.',
+    points: [
+      'Each planned sport gets its own bar so you can see what you have skipped.',
+      'Effort — easy, moderate, hard — changes the calories burned.',
+      'You get told when training and eating are out of balance, in either direction.',
+    ],
+  },
+  {
+    tab: 'trends', kicker: 'Last one', icon: '↗', accent: 1,
+    title: 'Watch the month, not the day',
+    body: 'Trends keeps your streaks, monthly hit rates and phase history. One bad day is noise; a month of them is a pattern worth acting on.',
+    points: [
+      'Streaks count days you hit calories and protein, not perfection on all five.',
+      'Change phase whenever your goal changes — the history stays.',
+      'You can reopen this tour any time from the ? in the top corner.',
+    ],
+  },
+];
+const SPORT_COLORS = ['var(--color-accent-500)', 'var(--color-accent-2-500)', 'var(--color-accent-400)', 'var(--color-accent-2-700)', 'var(--color-accent-700)'];
+const C = 2 * Math.PI * 82;
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Liquid-glass tab bar: iOS/iPadOS 26+ only, and only where backdrop-filter really works
+const LIQUID = (() => {
+  try {
+    const ua = navigator.userAgent;
+    if (!/iPhone|iPad|iPod/.test(ua)) return false;
+    const m = ua.match(/OS (\d+)[_.]/);
+    if (!m || Number(m[1]) < 26) return false;
+    return CSS.supports('-webkit-backdrop-filter', 'blur(2px)') || CSS.supports('backdrop-filter', 'blur(2px)');
+  } catch (e) { return false; }
+})();
+
+const STORE_KEY = 'ct.v1';
+const TODAY_STAMP = () => new Date().toISOString().slice(0, 10);
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || typeof d !== 'object') return null;
+    return d;
+  } catch (e) { return null; }
+}
+const SAVED = typeof localStorage !== 'undefined' ? loadSaved() : null;
+const PERSIST = ['phase', 'weight', 'goals', 'meals', 'sessions', 'plan', 'tourSeen'];
+
+class Component extends DCLogic {
+  state = {
+    tab: 'today',
+    phase: 'lean',
+    weight: 78,
+    goals: { calories: 2600, protein: 165, carbs: 300, fat: 78, fibre: 34 },
+    meals: [
+      { id: 1, name: 'Oats, berries & yoghurt', time: '8:10', calories: 520, protein: 34, carbs: 68, fat: 11, fibre: 9 },
+      { id: 2, name: 'Chicken rice bowl', time: '13:05', calories: 720, protein: 52, carbs: 78, fat: 19, fibre: 8 },
+      { id: 3, name: 'Protein shake (post-gym)', time: '18:40', calories: 210, protein: 32, carbs: 9, fat: 4, fibre: 2 },
+    ],
+    draft: { name: '', calories: '', protein: '', carbs: '', fat: '', fibre: '' },
+    query: '',
+    foodCat: 'breakfast',
+    customOpen: false,
+    tourOpen: true,
+    tourStep: 0,
+    plan: [
+      { id: 1, sport: 'gym', sessions: 4, minutes: 45 },
+      { id: 2, sport: 'tennis', sessions: 2, minutes: 60 },
+    ],
+    sessions: [
+      { id: 1, sport: 'gym', minutes: 48, effort: 'hard', day: 0 },
+      { id: 2, sport: 'tennis', minutes: 60, effort: 'moderate', day: 1 },
+      { id: 3, sport: 'gym', minutes: 45, effort: 'moderate', day: 2 },
+      { id: 4, sport: 'gym', minutes: 42, effort: 'moderate', day: 4 },
+    ],
+    sessionDraft: { sport: 'gym', minutes: 45, effort: 'moderate' },
+    planDraft: { sport: 'running', sessions: 2, minutes: 30 },
+    ...(SAVED ? (() => {
+      const s = {};
+      PERSIST.forEach(k => { if (SAVED[k] !== undefined) s[k] = SAVED[k]; });
+      if (SAVED.day !== TODAY_STAMP()) s.meals = [];
+      s.tourOpen = !SAVED.tourSeen;
+      return s;
+    })() : {}),
+  };
+
+  save() {
+    try {
+      const out = { day: TODAY_STAMP(), tourSeen: true };
+      PERSIST.forEach(k => { if (k !== 'tourSeen') out[k] = this.state[k]; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(out));
+    } catch (e) {}
+  }
+  componentDidMount() { this.save(); }
+  componentDidUpdate() { this.save(); }
+
+  resetAll = () => {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    location.reload();
+  };
+
+  burn(sport, minutes, effort) {
+    const met = (SPORTS[sport] || SPORTS.gym).met;
+    const f = (EFFORT[effort] || EFFORT.moderate).f;
+    return Math.round(met * this.state.weight * (Number(minutes) || 0) / 60 * f);
+  }
+
+  totals() {
+    const t = { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
+    this.state.meals.forEach(m => KEYS.forEach(k => { t[k] += Number(m[k]) || 0; }));
+    return t;
+  }
+
+  weekBurn() { return this.state.sessions.reduce((n, s) => n + this.burn(s.sport, s.minutes, s.effort), 0); }
+  plannedMinutes() { return this.state.plan.reduce((n, p) => n + p.sessions * p.minutes, 0); }
+  doneMinutes() { return this.state.sessions.reduce((n, s) => n + (Number(s.minutes) || 0), 0); }
+
+  plannedBurn() {
+    return this.state.plan.reduce((n, p) => n + p.sessions * this.burn(p.sport, p.minutes, 'moderate'), 0);
+  }
+
+  maintenanceKcal() {
+    return Math.round(this.state.weight * 29 + this.plannedBurn() / 7);
+  }
+
+  phaseTarget() { return Math.round(this.maintenanceKcal() * (1 + PHASES[this.state.phase].adj) / 10) * 10; }
+
+  monthData() {
+    let s = 20250801;
+    const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const ph = PHASES[this.state.phase];
+    return Array.from({ length: 28 }, (_, i) => {
+      const kcalPct = 0.82 + rnd() * 0.32;
+      const proteinHit = rnd() > 0.28;
+      const trained = rnd() > 0.42;
+      const onTarget = kcalPct >= 0.9 && kcalPct <= 1.1 && proteinHit;
+      return { day: i + 1, kcal: Math.round(this.state.goals.calories * kcalPct), kcalPct, proteinHit, trained, onTarget, ph };
+    });
+  }
+
+  setGoal(k, raw) {
+    const v = Math.max(0, Math.round(Number(raw) || 0));
+    this.setState(s => ({ goals: { ...s.goals, [k]: v } }));
+  }
+  setDraft(k, v) { this.setState(s => ({ draft: { ...s.draft, [k]: v } })); }
+  
+
+
+  addMeal = () => {
+    const d = this.state.draft;
+    if (!KEYS.some(k => Number(d[k]) > 0)) return;
+    const now = new Date();
+    const meal = { id: Date.now(), name: d.name.trim() || 'Quick entry', time: now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') };
+    KEYS.forEach(k => { meal[k] = Math.max(0, Math.round(Number(d[k]) || 0)); });
+    this.setState(s => ({ meals: s.meals.concat(meal), draft: { name: '', calories: '', protein: '', carbs: '', fat: '', fibre: '' } }));
+  };
+
+  goTour = (i) => {
+    if (i >= TOUR.length) { this.setState({ tourOpen: false, tourStep: 0, tab: 'today' }); return; }
+    this.setState({ tourStep: i, tab: TOUR[i].tab });
+  };
+
+  addFood = (f) => {
+    const now = new Date();
+    const meal = { id: Date.now(), name: f.name, time: now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') };
+    KEYS.forEach(k => { meal[k] = f[k]; });
+    this.setState(s => ({ meals: s.meals.concat(meal), query: '' }));
+  };
+
+  addSession = () => {
+    const d = this.state.sessionDraft;
+    if (!(Number(d.minutes) > 0)) return;
+    this.setState(s => ({ sessions: s.sessions.concat({ id: Date.now(), sport: d.sport, minutes: Math.round(Number(d.minutes)), effort: d.effort, day: s.sessions.length % 7 }) }));
+  };
+
+  addPlan = () => {
+    const d = this.state.planDraft;
+    if (!(Number(d.sessions) > 0 && Number(d.minutes) > 0)) return;
+    this.setState(s => ({ plan: s.plan.concat({ id: Date.now(), sport: d.sport, sessions: Math.round(Number(d.sessions)), minutes: Math.round(Number(d.minutes)) }) }));
+  };
+
+  balance = () => {
+    const cal = this.state.goals.calories || 2400;
+    const w = this.state.weight, ph = PHASES[this.state.phase];
+    const protein = Math.round(w * ph.protein);
+    const fat = Math.round(cal * 0.27 / 9);
+    this.setState(s => ({ goals: { calories: cal, protein, fat, carbs: Math.max(0, Math.round((cal - protein * 4 - fat * 9) / 4)), fibre: Math.round(cal / 1000 * 14) } }));
+  };
+
+  applyPhase = () => {
+    const target = this.phaseTarget(), w = this.state.weight, ph = PHASES[this.state.phase];
+    const protein = Math.round(w * ph.protein), fat = Math.round(target * 0.27 / 9);
+    this.setState({ goals: { calories: target, protein, fat, carbs: Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4)), fibre: Math.round(target / 1000 * 14) } });
+  };
+
+  card(kind, title, text) { return { kind, title, text }; }
+
+  nutritionChecks() {
+    const g = this.state.goals, out = [];
+    const male = (this.props.profile ?? 'female') === 'male';
+    const floor = male ? 1500 : 1200, cal = g.calories || 0;
+    if (cal < floor) out.push(this.card('stop', 'Calorie goal is too low', cal + ' kcal is under the ' + floor + ' kcal a day generally advised for ' + (male ? 'men' : 'women') + '. Below that counts as a very-low-calorie diet and needs medical supervision.'));
+    else if (cal < floor + 300) out.push(this.card('care', 'Low end of the range', 'This sits at the bottom of the usual ' + floor + '–' + (male ? 1800 : 1500) + ' kcal weight-loss range — workable short term, not for months.'));
+    if (cal > 4200) out.push(this.card('care', 'Calorie goal is very high', cal + ' kcal only fits a large or heavily training body. Sanity-check it against your sessions.'));
+    const pct = k => cal ? Math.round((g[k] * (k === 'fat' ? 9 : 4)) / cal * 100) : 0;
+    const p = pct('protein'), c = pct('carbs'), f = pct('fat');
+    if (p < 10) out.push(this.card('care', 'Protein is low', 'Only ' + p + '% of your energy — guidance puts protein at 10–35%. At least ' + Math.round(cal * 0.1 / 4) + ' g.'));
+    if (p > 35) out.push(this.card('care', 'Protein is high', p + '% of energy is above the 10–35% range. Even lifters rarely need past ' + Math.round(this.state.weight * 2.2) + ' g.'));
+    if (c < 45) out.push(this.card('care', 'Carbs are low', c + '% of energy versus 45–65%. Low carb can be deliberate, but hard sessions will feel flat.'));
+    if (c > 65) out.push(this.card('care', 'Carbs are high', c + '% of energy is above the 45–65% range — likely crowding out protein and fat.'));
+    if (f < 20) out.push(this.card('care', 'Fat is low', f + '% of energy, below 20–35%. Some fat is needed for vitamins A, D, E and K and for hormones.'));
+    if (f > 35) out.push(this.card('care', 'Fat is high', f + '% of energy, above the 20–35% range.'));
+    const fibreRec = Math.round(cal / 1000 * 14);
+    if (g.fibre < fibreRec * 0.6) out.push(this.card('care', 'Fibre is low', 'About ' + fibreRec + ' g suits ' + cal + ' kcal (roughly 14 g per 1,000 kcal). You have ' + g.fibre + ' g.'));
+    if (g.fibre > 60) out.push(this.card('care', 'Fibre is very high', g.fibre + ' g a day is a lot — build up gradually and drink plenty of water.'));
+    const sum = p + c + f;
+    if (cal && (sum < 90 || sum > 110)) out.push(this.card('care', 'Macros don\'t add up', 'Your macro goals come to ' + sum + '% of your calorie goal. Try the training split below.'));
+    if (!out.length) out.push(this.card('ok', 'These goals look sensible', 'Calories sit above the safe floor and every macro falls inside the accepted ranges. Nice and steady.'));
+    return out;
+  }
+
+  loadChecks() {
+    const out = [], w = this.state.weight, g = this.state.goals;
+    const planned = this.plannedMinutes(), maint = this.maintenanceKcal(), target = this.phaseTarget();
+    const gap = g.calories - target, ph = PHASES[this.state.phase];
+    const hours = Math.round(planned / 6) / 10;
+    if (gap < -maint * 0.22) out.push(this.card('stop', 'Too much training for what you eat', 'You\'ve planned ' + hours + ' h a week and you\'re eating ' + g.calories + ' kcal — about ' + Math.abs(gap) + ' kcal a day under what that load needs. Expect poor recovery and lost muscle. Add food or drop a session.'));
+    else if (gap < -maint * 0.1) out.push(this.card('care', 'Firm deficit — keep it short', 'Roughly ' + Math.abs(gap) + ' kcal a day below your training needs. Fine for a 6–10 week cut with protein high; not a place to live.'));
+    else if (gap > maint * 0.18) out.push(this.card('care', 'Surplus is large', 'About ' + gap + ' kcal a day over what this training burns — more than a lean gain needs. ' + (this.state.phase === 'bulk' ? 'Deliberate for a bulk; watch the waistline.' : 'Trim it or add a session.')));
+    else out.push(this.card('ok', 'Food matches the training', 'Your ' + g.calories + ' kcal goal is within ' + Math.abs(gap) + ' kcal of what ' + hours + ' h of training a week needs for ' + ph.label.toLowerCase() + '.'));
+    if (planned < 150) out.push(this.card('care', 'Under the activity floor', 'Guidance is 150–300 minutes of moderate activity a week plus two strength sessions. You\'ve planned ' + planned + '.'));
+    else if (planned > 600) out.push(this.card('care', 'High weekly load', planned + ' minutes is a serious block. Keep one full rest day, and eat at maintenance or above in heavy weeks.'));
+    const perKg = Math.round(g.protein / w * 10) / 10;
+    if (perKg < 1.6) out.push(this.card('care', 'Protein is light for lifting', perKg + ' g/kg — training athletes commonly use 1.6–2.2 g/kg. That would be ' + Math.round(w * 1.6) + '–' + Math.round(w * 2.2) + ' g for you.'));
+    else if (perKg > 2.4) out.push(this.card('care', 'Protein above the useful range', perKg + ' g/kg is more than most evidence supports (1.6–2.2 g/kg). Spend the calories on carbs before a hard session.'));
+    const sessionsPlanned = this.state.plan.reduce((n, p) => n + p.sessions, 0);
+    if (sessionsPlanned >= 7) out.push(this.card('care', 'No rest day in the plan', sessionsPlanned + ' sessions a week leaves no full day off. Adaptation happens on the rest day.'));
+    return out;
+  }
+
+  trendChecks() {
+    const m = this.monthData(), ph = PHASES[this.state.phase];
+    const onTarget = m.filter(d => d.onTarget).length;
+    const trained = m.filter(d => d.trained).length;
+    const out = [];
+    out.push(this.card(onTarget >= 18 ? 'ok' : 'care', onTarget >= 18 ? 'Consistency is the win' : 'Consistency is the gap', onTarget + ' of 28 days landed inside your calorie window with protein hit. ' + (onTarget >= 18 ? 'That is enough signal to trust the weight trend.' : 'Below about 18 days the weight line tells you very little — tighten the easy days first.')));
+    const expected = Math.round(ph.slope * 4 * 10) / 10;
+    out.push(this.card('ok', ph.label + ' expectation', (ph.slope === 0 ? 'Weight should sit flat within ±0.5 kg of noise.' : 'At this phase expect about ' + (expected > 0 ? '+' : '') + expected + ' kg over four weeks.') + ' You trained on ' + trained + ' days.'));
+    return out;
+  }
+
+  renderVals() {
+    const g = this.state.goals, t = this.totals(), tab = this.state.tab;
+    const ph = PHASES[this.state.phase];
+    const done = k => t[k] >= g[k] && g[k] > 0;
+    const calPct = g.calories ? t.calories / g.calories : 0;
+    const calLeft = Math.max(0, g.calories - t.calories);
+    const step = TOUR[Math.min(this.state.tourStep, TOUR.length - 1)];
+    const q = this.state.query.trim().toLowerCase();
+    const shown = q
+      ? FOODS.filter(f => f.name.toLowerCase().includes(q)).slice(0, 8)
+      : FOODS.filter(f => f.cat === this.state.foodCat);
+    const macroKeys = ['protein', 'carbs', 'fat', 'fibre'];
+    const doneCount = macroKeys.filter(done).length;
+    const allDone = done('calories') && doneCount === 4;
+    const todayBurn = this.state.sessions.filter(s => s.day === 0).reduce((n, s) => n + this.burn(s.sport, s.minutes, s.effort), 0);
+
+    let cheerText, cheerMark = '→', cheerBg = 'var(--color-accent-2-200)', cheerFg = 'var(--color-accent-2-800)';
+    if (allDone) { cheerText = 'Well done — no more for today. Keep it up.'; cheerMark = '✓'; }
+    else if (calPct >= 1.15) { cheerText = 'A bit past the mark today. Tomorrow is a clean page — nothing to fix tonight.'; cheerMark = '!'; cheerBg = 'var(--color-accent-200)'; cheerFg = 'var(--color-accent-800)'; }
+    else if (calPct >= 1) { cheerText = 'Calories done for today. Nothing more needed — keep it up.'; cheerMark = '✓'; }
+    else if (calPct >= 0.8) { cheerText = 'Nearly there — ' + calLeft + ' kcal left and ' + (4 - doneCount) + ' macro' + (4 - doneCount === 1 ? '' : 's') + ' to round off.'; }
+    else if (todayBurn > 300 && calPct < 0.6) { cheerText = 'You burned ' + todayBurn + ' kcal training and are only at ' + Math.round(calPct * 100) + '% of your food. Refuel — that is where the session pays off.'; cheerMark = '!'; cheerBg = 'var(--color-accent-200)'; cheerFg = 'var(--color-accent-800)'; }
+    else if (calPct >= 0.4) { cheerText = 'Halfway and steady. ' + calLeft + ' kcal left — protein first, it fills the gaps.'; }
+    else { cheerText = 'Good start. Log as you go and the day takes care of itself.'; }
+
+    const rowFor = k => {
+      const pct = g[k] ? t[k] / g[k] : 0, over = t[k] - g[k];
+      let note = Math.max(0, g[k] - t[k]) + ' ' + META[k].unit + ' to go', noteColor = 'var(--color-neutral-600)';
+      if (pct >= 1.2) { note = 'Over by ' + over + ' ' + META[k].unit + ' — ease off tomorrow'; noteColor = 'var(--color-accent-700)'; }
+      else if (pct >= 1) { note = 'Goal met — nothing more needed today'; noteColor = 'var(--color-accent-2-700)'; }
+      return { key: k, label: META[k].label, readout: t[k] + ' / ' + g[k] + ' ' + META[k].unit, width: Math.min(100, Math.round(pct * 100)) + '%', color: META[k].color, note, noteColor };
+    };
+
+    const cardVals = (c, i) => ({
+      key: i, title: c.title, text: c.text,
+      mark: c.kind === 'stop' ? '!' : c.kind === 'care' ? '!' : '✓',
+      bg: c.kind === 'stop' ? 'var(--color-accent-200)' : c.kind === 'care' ? 'var(--color-neutral-200)' : 'var(--color-accent-2-200)',
+      border: c.kind === 'stop' ? 'var(--color-accent-400)' : 'transparent',
+      fg: c.kind === 'stop' ? 'var(--color-accent-800)' : c.kind === 'ok' ? 'var(--color-accent-2-800)' : 'var(--color-neutral-800)',
+    });
+
+    const sportOptions = Object.keys(SPORTS).map(k => ({ key: k, value: k, label: SPORTS[k].label }));
+    const sd = this.state.sessionDraft, pd = this.state.planDraft;
+    const month = this.monthData();
+    const onTargetDays = month.filter(d => d.onTarget).length;
+    let streak = 0;
+    for (let i = month.length - 1; i >= 0 && month[i].onTarget; i--) streak++;
+    let best = 0, run = 0;
+    month.forEach(d => { run = d.onTarget ? run + 1 : 0; best = Math.max(best, run); });
+    const avgKcal = Math.round(month.reduce((n, d) => n + d.kcal, 0) / month.length);
+    const weights = Array.from({ length: 8 }, (_, i) => Math.round((this.state.weight - ph.slope * (7 - i)) * 10) / 10);
+    const wMin = Math.min(...weights), wMax = Math.max(...weights), span = Math.max(1.2, wMax - wMin);
+    const pt = (v, i) => ({ x: 8 + i * (304 / 7), y: 86 - ((v - wMin) / span) * 74 });
+    const pts = weights.map(pt);
+
+    return {
+      dateLabel: 'Friday 28 August',
+      pageTitle: tab === 'today' ? "Today's plate" : tab === 'activity' ? 'Activity' : tab === 'trends' ? 'Trends' : 'Goals',
+      phaseLabel: ph.label,
+      isToday: tab === 'today', isActivity: tab === 'activity', isTrends: tab === 'trends', isGoals: tab === 'goals',
+      tabs: [['today', 'Today'], ['activity', 'Activity'], ['trends', 'Trends'], ['goals', 'Goals']].map(([id, label]) => ({
+        key: id, label, onPick: () => this.setState({ tab: id }),
+        bg: tab === id ? 'var(--color-accent-200)' : 'transparent',
+        fg: tab === id ? 'var(--color-accent-800)' : 'var(--color-neutral-600)',
+        dot: tab === id ? 'var(--color-accent-500)' : 'var(--color-neutral-400)',
+      })),
+
+      ringDash: Math.min(1, calPct) * C + ' ' + C,
+      ringColor: calPct >= 1 ? 'var(--color-accent-2-500)' : 'var(--color-accent-500)',
+      ringBig: done('calories') ? 'Done' : String(calLeft),
+      ringSmall: done('calories') ? 'for today' : 'kcal left',
+      kcalReadout: t.calories + ' of ' + g.calories + ' kcal',
+      burnedToday: todayBurn + ' kcal',
+      netToday: (t.calories - todayBurn) + ' kcal',
+      cheerText, cheerMark, cheerBg, cheerFg,
+      macroRows: macroKeys.map(rowFor),
+      macrosDoneLabel: doneCount + ' of 4 met',
+
+
+      draftName: this.state.draft.name,
+      onDraftName: e => this.setDraft('name', e.target.value),
+      draftFields: KEYS.map(k => ({ key: k, label: META[k].short, value: this.state.draft[k], onChange: e => this.setDraft(k, e.target.value) })),
+      tourOpen: this.state.tourOpen,
+      tourMaxH: this.state.tourOpen ? '874px' : 'none',
+      tourClip: this.state.tourOpen ? 'hidden' : 'visible',
+      tourKicker: step.kicker,
+      tourTitle: step.title,
+      tourBody: step.body,
+      tourIcon: step.icon,
+      tourIconBg: step.accent === 2 ? 'var(--color-accent-2-200)' : 'var(--color-accent-200)',
+      tourIconFg: step.accent === 2 ? 'var(--color-accent-2-900)' : 'var(--color-accent-800)',
+      tourPoints: step.points.map((text, i) => ({ key: i, text })),
+      tourDots: TOUR.map((_, i) => ({
+        key: i,
+        w: i === this.state.tourStep ? '20px' : '6px',
+        bg: i === this.state.tourStep ? 'var(--color-accent-500)' : 'var(--color-neutral-300)',
+      })),
+      tourNextLabel: this.state.tourStep === TOUR.length - 1 ? 'Start tracking' : 'Next',
+      tourBackVis: this.state.tourStep === 0 ? 'hidden' : 'visible',
+      onTourNext: () => this.goTour(this.state.tourStep + 1),
+      onTourBack: () => this.goTour(Math.max(0, this.state.tourStep - 1)),
+      onTourSkip: () => this.setState({ tourOpen: false, tourStep: 0, tab: 'today' }),
+      onOpenTour: () => this.setState({ tourOpen: true, tourStep: 0, tab: 'today' }),
+      onResetAll: this.resetAll,
+      fieldBg: LIQUID ? 'color-mix(in oklch, var(--color-surface) 45%, transparent)' : 'var(--color-bg)',
+      fieldBlur: LIQUID ? 'blur(18px) saturate(180%)' : 'none',
+      fieldBorder: LIQUID ? 'color-mix(in oklch, var(--color-surface) 75%, transparent)' : 'var(--color-divider)',
+      fieldShadow: LIQUID ? '0 1px 0 color-mix(in oklch, var(--color-surface) 80%, transparent) inset, 0 6px 16px -12px rgba(32,30,29,.4)' : 'none',
+      navBg: LIQUID ? 'color-mix(in oklch, var(--color-bg) 55%, transparent)' : 'var(--color-bg)',
+      navBorder: LIQUID ? 'color-mix(in oklch, var(--color-surface) 60%, transparent)' : 'var(--color-divider)',
+      navBlur: LIQUID ? 'blur(26px) saturate(190%)' : 'none',
+      navShadow: LIQUID ? '0 -1px 0 color-mix(in oklch, var(--color-surface) 70%, transparent) inset, 0 -10px 28px -18px rgba(32,30,29,.45)' : 'none',
+      query: this.state.query,
+      onQuery: e => this.setState({ query: e.target.value }),
+      customOpen: this.state.customOpen,
+      customGlyph: this.state.customOpen ? '–' : '+',
+      onToggleCustom: () => this.setState(s => ({ customOpen: !s.customOpen })),
+      foodCats: FOOD_CATS.map(c => {
+        const on = !q && c.key === this.state.foodCat;
+        return {
+          key: c.key, label: c.label,
+          bg: on ? 'var(--color-accent-500)' : 'transparent',
+          fg: on ? 'var(--color-surface)' : 'var(--color-neutral-700)',
+          border: on ? 'var(--color-accent-500)' : 'var(--color-divider)',
+          onPick: () => this.setState({ foodCat: c.key, query: '' }),
+        };
+      }),
+      foodList: shown.map((f, i) => ({
+        key: f.cat + i, name: f.name,
+        detail: f.serving + ' · P' + f.protein + ' C' + f.carbs + ' F' + f.fat + ' · fibre ' + f.fibre + 'g',
+        kcal: f.calories + ' kcal',
+        onAdd: () => this.addFood(f),
+      })),
+      noFoodMatches: !!q && shown.length === 0,
+      onAddMeal: this.addMeal,
+      meals: this.state.meals.slice().reverse().map(m => ({
+        key: m.id, name: m.name,
+        detail: m.time + ' · ' + m.protein + 'p / ' + m.carbs + 'c / ' + m.fat + 'f / ' + m.fibre + ' fibre',
+        kcal: m.calories + ' kcal',
+        onRemove: () => this.setState(s => ({ meals: s.meals.filter(x => x.id !== m.id) })),
+      })),
+
+      weekRangeLabel: 'Mon 24 – Sun 30 August',
+      weekMinutesDone: this.doneMinutes(),
+      weekMinutesPlanned: this.plannedMinutes(),
+      weekBurnLabel: this.weekBurn() + ' kcal',
+      weekSessionsLabel: this.state.sessions.length + ' of ' + this.state.plan.reduce((n, p) => n + p.sessions, 0),
+      sportProgress: this.state.plan.map((p, i) => {
+        const mine = this.state.sessions.filter(s => s.sport === p.sport);
+        const doneN = mine.length, mins = mine.reduce((n, s) => n + s.minutes, 0);
+        const pct = p.sessions ? doneN / p.sessions : 0;
+        let note = (p.sessions - doneN) + ' to go · ' + mins + ' of ' + (p.sessions * p.minutes) + ' min', noteColor = 'var(--color-neutral-600)';
+        if (pct >= 1) { note = 'Week complete — well done, rest counts too'; noteColor = 'var(--color-accent-2-700)'; }
+        return { key: p.id, label: SPORTS[p.sport].label + ' · ' + p.sessions + ' × ' + p.minutes + ' min', readout: doneN + ' / ' + p.sessions, width: Math.min(100, Math.round(pct * 100)) + '%', color: SPORT_COLORS[i % SPORT_COLORS.length], note, noteColor };
+      }),
+      sportOptions,
+      sessionSport: sd.sport,
+      onSessionSport: e => this.setState(s => ({ sessionDraft: { ...s.sessionDraft, sport: e.target.value } })),
+      sessionMinutes: sd.minutes,
+      onSessionMinutes: e => this.setState(s => ({ sessionDraft: { ...s.sessionDraft, minutes: e.target.value } })),
+      effortOptions: Object.keys(EFFORT).map(k => ({
+        key: k, label: EFFORT[k].label,
+        onPick: () => this.setState(s => ({ sessionDraft: { ...s.sessionDraft, effort: k } })),
+        bg: sd.effort === k ? 'var(--color-accent)' : 'transparent',
+        fg: sd.effort === k ? 'var(--color-bg)' : 'var(--color-text)',
+      })),
+      sessionBurnLabel: this.burn(sd.sport, sd.minutes, sd.effort) + ' kcal',
+      onAddSession: this.addSession,
+      loadInsights: this.loadChecks().map(cardVals),
+      goalPlan: this.state.plan.map(p => ({
+        key: p.id, label: SPORTS[p.sport].label, sessions: p.sessions, minutes: p.minutes,
+        onSessions: e => this.setState(s => ({ plan: s.plan.map(x => x.id === p.id ? { ...x, sessions: Math.max(0, Math.round(Number(e.target.value) || 0)) } : x) })),
+        onMinutes: e => this.setState(s => ({ plan: s.plan.map(x => x.id === p.id ? { ...x, minutes: Math.max(0, Math.round(Number(e.target.value) || 0)) } : x) })),
+        onRemove: () => this.setState(s => ({ plan: s.plan.filter(x => x.id !== p.id) })),
+      })),
+      planSport: pd.sport,
+      onPlanSport: e => this.setState(s => ({ planDraft: { ...s.planDraft, sport: e.target.value } })),
+      planSessions: pd.sessions,
+      onPlanSessions: e => this.setState(s => ({ planDraft: { ...s.planDraft, sessions: e.target.value } })),
+      planMinutes: pd.minutes,
+      onPlanMinutes: e => this.setState(s => ({ planDraft: { ...s.planDraft, minutes: e.target.value } })),
+      onAddPlan: this.addPlan,
+      sessionList: this.state.sessions.slice().reverse().map(s => ({
+        key: s.id, name: SPORTS[s.sport].label,
+        detail: DAYS[s.day % 7] + ' · ' + s.minutes + ' min · ' + EFFORT[s.effort].label.toLowerCase(),
+        burn: this.burn(s.sport, s.minutes, s.effort) + ' kcal',
+        onRemove: () => this.setState(st => ({ sessions: st.sessions.filter(x => x.id !== s.id) })),
+      })),
+
+      phaseOptions: Object.keys(PHASES).map(k => ({
+        key: k, label: PHASES[k].label, sub: PHASES[k].sub,
+        onPick: () => this.setState({ phase: k }),
+        bg: this.state.phase === k ? 'var(--color-accent-200)' : 'var(--color-surface)',
+        border: this.state.phase === k ? 'var(--color-accent-400)' : 'transparent',
+        fg: this.state.phase === k ? 'var(--color-accent-800)' : 'var(--color-text)',
+        subFg: this.state.phase === k ? 'var(--color-accent-800)' : 'var(--color-neutral-700)',
+      })),
+      phaseTargetLabel: this.phaseTarget() + ' kcal · ' + Math.round(this.state.weight * ph.protein) + ' g protein',
+      phaseNote: 'Maintenance for you is about ' + this.maintenanceKcal() + ' kcal a day including ' + Math.round(this.plannedBurn() / 7) + ' kcal of planned training. ' + ph.label + ' shifts that by ' + (ph.adj > 0 ? '+' : '') + Math.round(ph.adj * 100) + '%.',
+      onApplyPhase: this.applyPhase,
+      monthLabel: 'August · last 28 days',
+      onTargetLabel: onTargetDays + ' days on target',
+      streakStats: [
+        { key: 'cur', value: streak + 'd', label: 'Current streak', bg: 'var(--color-accent-200)', fg: 'var(--color-accent-800)' },
+        { key: 'best', value: best + 'd', label: 'Best this month', bg: 'var(--color-accent-2-200)', fg: 'var(--color-accent-2-800)' },
+        { key: 'train', value: month.filter(d => d.trained).length + '', label: 'Training days', bg: 'var(--color-neutral-200)', fg: 'var(--color-neutral-800)' },
+      ],
+      monthDots: month.map(d => ({
+        key: d.day, day: d.day,
+        title: 'Day ' + d.day + ' · ' + d.kcal + ' kcal' + (d.proteinHit ? ' · protein hit' : '') + (d.trained ? ' · trained' : ''),
+        bg: d.onTarget ? 'var(--color-accent-2-400)' : d.kcalPct > 1.1 ? 'var(--color-accent-300)' : 'var(--color-neutral-200)',
+        fg: d.onTarget ? 'var(--color-accent-2-900)' : 'var(--color-neutral-700)',
+      })),
+      dotLegend: [
+        { key: 1, label: 'On target', bg: 'var(--color-accent-2-400)' },
+        { key: 2, label: 'Over', bg: 'var(--color-accent-300)' },
+        { key: 3, label: 'Missed / under', bg: 'var(--color-neutral-200)' },
+      ],
+      weightLine: pts.map(p => p.x + ',' + p.y).join(' '),
+      weightDots: pts.map((p, i) => ({ key: i, x: p.x, y: p.y })),
+      weightStartLabel: weights[0] + ' kg · 8 wks ago',
+      weightChangeLabel: (weights[7] - weights[0] > 0 ? '+' : '') + Math.round((weights[7] - weights[0]) * 10) / 10 + ' kg',
+      weightNowLabel: weights[7] + ' kg today',
+      monthStats: [
+        { key: 'k', value: avgKcal + ' kcal', label: 'Average day' },
+        { key: 'p', value: Math.round(month.filter(d => d.proteinHit).length / month.length * 100) + '%', label: 'Protein goal hit' },
+        { key: 'm', value: this.plannedMinutes() + ' min', label: 'Planned per week' },
+        { key: 'b', value: this.plannedBurn() + ' kcal', label: 'Training burn/week' },
+      ],
+      trendInsights: this.trendChecks().map(cardVals),
+
+      weightValue: this.state.weight,
+      onWeight: e => this.setState({ weight: Math.max(30, Math.round(Number(e.target.value) || 0)) }),
+      goalRows: KEYS.map(k => ({
+        key: k, label: META[k].label, unit: META[k].unit, value: g[k],
+        hint: k === 'calories' ? 'Suggested ' + this.phaseTarget() + ' for ' + ph.label.toLowerCase()
+          : k === 'protein' ? Math.round(g.protein / this.state.weight * 10) / 10 + ' g/kg — lifters use 1.6–2.2'
+          : k === 'fibre' ? 'About 14 g per 1,000 kcal'
+          : Math.round((g[k] * (k === 'fat' ? 9 : 4)) / (g.calories || 1) * 100) + '% of your calories',
+        onChange: e => this.setGoal(k, e.target.value),
+      })),
+      goalCalories: g.calories,
+      onBalance: this.balance,
+      showGuidance: this.props.showGuidance ?? true,
+      checks: this.nutritionChecks().map(cardVals),
+    };
+  }
+}
+</script>
+</body>
+</html>
